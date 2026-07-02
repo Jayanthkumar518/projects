@@ -3,13 +3,13 @@ SAMPLES = config["samples"]
 
 rule all:
     input:
-        expand("results/trimmed/{sample}.fastq.gz", sample=SAMPLES),
+        expand("results/trimmed/{sample}.fastq", sample=SAMPLES),
         expand("results/fastqc/{sample}_fastqc.html", sample=SAMPLES),
         "results/multiqc_report.html"
 
 rule fastp:
     input:
-        "data/{sample}.fastq.gz"
+        "data/{sample}.fastq"
     output:
         "results/trimmed/{sample}.fastq.gz"
     shell:
@@ -20,7 +20,7 @@ rule fastp:
 
 rule fastqc:
     input:
-        "results/trimmed/{sample}.fastq.gz"
+        "results/trimmed/{sample}.fastq"
     output:
         html="results/fastqc/{sample}_fastqc.html",
         zip="results/fastqc/{sample}_fastqc.zip"
